@@ -1,45 +1,62 @@
-name: 첫 녹화 결과
-description: 첫 클립을 만들 때 무엇이 잘 됐고 막혔는지 알려주세요.
+name: 첫 녹화 결과와 재사용
+description: 첫 녹화가 잘됐어도 알려주세요. 재생 전이거나 저장에 실패한 경우도 선택할 수 있습니다.
 title: "[첫 녹화] "
 body:
   - type: markdown
     attributes:
-      value: "공개 이슈입니다. 영상·스트림 키·비밀번호·결제정보·개인 경로를 올리지 마세요. 이 양식은 판매나 지원 SLA를 약속하지 않습니다."
+      value: "공개 게시판입니다. 영상, 장면 이미지, 개인 경로, 스트림 키, 비밀번호와 결제 정보는 올리지 마세요. 같은 시도에 대한 추가 결과는 기존 글을 수정해 주세요."
   - type: input
     id: version
     attributes:
       label: ReelDock 버전
-      placeholder: 0.1.0-alpha.2
+      description: "앱이나 ZIP 파일 이름에서 확인할 수 있습니다. 확인하기 어려우면 ‘모름’으로 적어 주세요."
+      placeholder: "예) 0.1.0-alpha.38"
     validations:
       required: true
-  - type: input
-    id: environment
+  - type: dropdown
+    id: experience
     attributes:
-      label: Windows / GPU / 게임 또는 캡처 종류
+      label: 어떤 시도에 대한 결과인가요?
+      options:
+        - "ReelDock에서 처음으로 녹화를 시도함 (버전·날짜 무관)"
+        - "이전에 한 번 이상 시도한 뒤 다시 녹화를 시도함"
+        - "기억나지 않음"
     validations:
       required: true
   - type: dropdown
     id: success
     attributes:
-      label: 첫 클립을 정상 저장하고 재생했나요?
+      label: 녹화와 파일 재생 결과가 어땠나요?
+      description: "소리를 끄고 녹화한 경우에는 무음이 맞는지도 확인해 주세요."
       options:
-        - "예, 화면과 필요한 소리가 정상입니다"
-        - "파일은 생겼지만 화면 또는 소리에 문제가 있습니다"
-        - "저장하지 못했습니다"
-    validations:
-      required: true
-  - type: input
-    id: elapsed
-    attributes:
-      label: 설치 후 첫 정상 클립까지 걸린 시간 (대략)
-  - type: textarea
-    id: friction
-    attributes:
-      label: 막힌 단계 / 기대한 동작 / 실제 동작
+        - "재생했고 화면과 소리가 의도한 대로였습니다"
+        - "화면에 문제가 있었습니다"
+        - "소리에 문제가 있었습니다"
+        - "화면과 소리 모두 문제가 있었습니다"
+        - "파일은 있지만 재생할 수 없었습니다"
+        - "녹화를 시작했지만 파일을 찾지 못했습니다"
+        - "녹화를 시작하지 못했습니다"
+        - "저장 후 아직 재생해 보지 않았습니다"
     validations:
       required: true
   - type: dropdown
     id: repeat
     attributes:
-      label: 지난 7일 중 실제로 사용한 날짜 수 (선택)
+      label: 오늘을 포함해 지난 7일 중 실제로 녹화한 날은 며칠인가요? (선택)
+      description: "하루에 여러 번 녹화해도 하루로 셉니다. 기억나지 않으면 비워 두세요."
       options: ["0", "1", "2", "3", "4", "5", "6", "7"]
+  - type: input
+    id: elapsed
+    attributes:
+      label: 설치부터 처음으로 정상 재생을 확인하기까지 걸린 시간 (선택)
+      placeholder: "예) 약 5분"
+  - type: input
+    id: environment
+    attributes:
+      label: Windows 버전, GPU, 캡처 종류 (선택)
+      placeholder: "예) Windows 11, RTX 3060, 게임 캡처"
+  - type: textarea
+    id: friction
+    attributes:
+      label: 편했던 점이나 막힌 단계 (선택)
+      placeholder: "예) 게임 대신 바탕 화면이 나왔습니다."
